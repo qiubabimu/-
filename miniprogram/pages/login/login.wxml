@@ -1,0 +1,27 @@
+<view class="page">
+  <disclaimer bind:accepted="onDisclaimerAccepted" />
+  <view class="hero">
+    <view class="logo">星途</view>
+    <view class="title">车间报工</view>
+    <view class="sub">工号登录 · 计件报工</view>
+  </view>
+
+  <view class="form card">
+    <view class="error-box" wx:if="{{errorMsg}}">
+      <text class="error-text">{{errorMsg}}</text>
+    </view>
+
+    <view class="field">
+      <text class="label">工号</text>
+      <input class="input" placeholder="请输入工号" value="{{workNo}}" bindinput="onWorkNo" />
+    </view>
+    <view class="field">
+      <text class="label">密码</text>
+      <input class="input" password placeholder="请输入密码" value="{{password}}" bindinput="onPassword" />
+    </view>
+    <button class="login-btn" loading="{{loading}}" disabled="{{loading || locked}}" bindtap="onLogin">
+      {{locked ? '已锁定，请稍后再试' : '登录'}}
+    </button>
+    <view class="muted tip">连续错误 {{maxTip}} 次将锁定账号 {{lockTip}} 分钟</view>
+  </view>
+</view>

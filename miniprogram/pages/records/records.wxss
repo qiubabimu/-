@@ -1,0 +1,20 @@
+.item { margin-bottom: 0; }
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+.title { font-size: 30rpx; font-weight: 600; }
+.price { color: #2563eb; font-weight: 700; }
+.meta {
+  margin-top: 12rpx;
+  display: flex;
+  justify-content: space-between;
+  color: #64748b;
+  font-size: 24rpx;
+}
+.more {
+  text-align: center;
+  padding: 24rpx;
+}

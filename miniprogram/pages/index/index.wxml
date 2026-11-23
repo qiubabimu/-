@@ -1,0 +1,32 @@
+<view class="page">
+  <disclaimer />
+  <view class="welcome card">
+    <view class="hello">你好，{{name}}</view>
+    <view class="muted">工号 {{workNo}} · 今日报工概况</view>
+  </view>
+
+  <view class="summary card">
+    <view class="sum-item">
+      <view class="num">{{summary.totalGood}}</view>
+      <view class="muted">成品</view>
+    </view>
+    <view class="sum-item">
+      <view class="num">{{summary.totalBad}}</view>
+      <view class="muted">报废</view>
+    </view>
+    <view class="sum-item">
+      <view class="num money">{{summary.totalPriceText}}</view>
+      <view class="muted">金额(元)</view>
+    </view>
+  </view>
+
+  <view class="card action" bindtap="goEntry">
+    <view class="action-title">开始报工</view>
+    <view class="muted">选零件 → 选批次 → 选工序 → 填数量</view>
+  </view>
+
+  <view class="card links">
+    <view class="link" bindtap="goRecords">我的报工记录</view>
+    <view class="link" bindtap="goStats">个人统计</view>
+  </view>
+</view>

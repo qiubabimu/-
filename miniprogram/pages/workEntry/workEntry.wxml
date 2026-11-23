@@ -1,0 +1,79 @@
+<view class="page">
+  <view class="steps card">
+    <view class="step {{step===1?'on':''}}">1 零件</view>
+    <view class="step {{step===2?'on':''}}">2 批次</view>
+    <view class="step {{step===3?'on':''}}">3 工序</view>
+    <view class="step {{step===4?'on':''}}">4 数量</view>
+  </view>
+
+  <!-- 步骤1：零件 -->
+  <view class="card" wx:if="{{step===1}}">
+    <view class="section-title">选择零件</view>
+    <view
+      class="item {{selectedPart && selectedPart.id===item.id?'active':''}}"
+      wx:for="{{parts}}"
+      wx:key="id"
+      data-item="{{item}}"
+      bindtap="pickPart"
+    >
+      <view class="item-title">{{item.partName}}</view>
+      <view class="muted">编号 {{item.partCode}}</view>
+    </view>
+    <view class="empty" wx:if="{{!parts.length}}">暂无启用零件</view>
+  </view>
+
+  <!-- 步骤2：批次 -->
+  <view class="card" wx:if="{{step===2}}">
+    <view class="section-title">选择批次（{{selectedPart.partName}}）</view>
+    <view
+      class="item {{selectedBatch && selectedBatch.id===item.id?'active':''}}"
+      wx:for="{{batches}}"
+      wx:key="id"
+      data-item="{{item}}"
+      bindtap="pickBatch"
+    >
+      <view class="item-title">{{item.batchNo}}</view>
+      <view class="muted">总数 {{item.totalQuantity}} · 完成率 {{item.completionRateText}}%</view>
+    </view>
+    <view class="empty" wx:if="{{!batches.length}}">该零件暂无生产中批次</view>
+    <button class="ghost" bindtap="prev">上一步</button>
+  </view>
+
+  <!-- 步骤3：工序 -->
+  <view class="card" wx:if="{{step===3}}">
+    <view class="section-title">选择工序</view>
+    <view
+      class="item {{selectedProcess && selectedProcess.processId===item.processId?'active':''}}"
+      wx:for="{{processes}}"
+      wx:key="processId"
+      data-item="{{item}}"
+      bindtap="pickProcess"
+    >
+      <view class="item-title">{{item.processName}}</view>
+      <view class="muted">工价 ¥{{item.unitPrice}} · 顺序 {{item.sortOrder}}</view>
+    </view>
+    <view class="empty" wx:if="{{!processes.length}}">无可报工序（请确认权限与零件工序配置）</view>
+    <button class="ghost" bindtap="prev">上一步</button>
+  </view>
+
+  <!-- 步骤4：数量 -->
+  <view class="card" wx:if="{{step===4}}">
+    <view class="section-title">录入数量</view>
+    <view class="info-line">零件：{{selectedPart.partName}}</view>
+    <view class="info-line">批次：{{selectedBatch.batchNo}}</view>
+    <view class="info-line">工序：{{selectedProcess.processName}}（¥{{selectedProcess.unitPrice}}）</view>
+
+    <view class="field">
+      <text class="label">成品数</text>
+      <input class="input" type="number" value="{{goodCount}}" bindinput="onGood" />
+    </view>
+    <view class="field">
+      <text class="label">报废数</text>
+      <input class="input" type="number" value="{{badCount}}" bindinput="onBad" />
+    </view>
+    <view class="estimate">预估金额：¥{{estimateText}}</view>
+
+    <button class="ghost" bindtap="prev">上一步</button>
+    <button class="btn-primary submit" loading="{{submitting}}" disabled="{{submitting}}" bindtap="onSubmit">提交报工</button>
+  </view>
+</view>

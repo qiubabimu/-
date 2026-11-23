@@ -1,0 +1,48 @@
+page {
+  background: #f3f5f8;
+  color: #1f2937;
+  font-size: 28rpx;
+  min-height: 100%;
+  box-sizing: border-box;
+}
+
+.card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(15, 23, 42, 0.04);
+}
+
+.btn-primary {
+  width: 100% !important;
+  margin: 0;
+  padding: 0;
+  background: #2563eb;
+  color: #fff;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  border: none;
+}
+
+.btn-primary::after {
+  border: none;
+}
+
+.btn-primary[disabled] {
+  opacity: 0.5;
+}
+
+.muted {
+  color: #94a3b8;
+  font-size: 24rpx;
+}
+
+.empty {
+  padding: 80rpx 0;
+  text-align: center;
+  color: #94a3b8;
+}

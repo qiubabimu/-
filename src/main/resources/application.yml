@@ -1,0 +1,79 @@
+# ============================================================
+# 测试服务器配置（宝塔 / IP: 47.98.101.24）
+# 上传前请把下面「数据库密码」改成你在宝塔里设置的真实密码
+# 打包：mvn clean package -DskipTests
+# 启动：java -jar workshop-backend-1.0.0.jar
+# ============================================================
+
+server:
+  port: 8080
+  # 监听所有网卡，允许用公网 IP 访问
+  address: 0.0.0.0
+
+spring:
+  application:
+    name: workshop-backend
+  datasource:
+    # 宝塔 MySQL 一般在本机，用 127.0.0.1
+    url: jdbc:mysql://127.0.0.1:3306/workshop_db?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+    # ↓↓↓ 改成宝塔「数据库」里的账号密码 ↓↓↓
+    username: workshop_db
+    password: Pw3S5JeMKFWAcMrL
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    default-property-inclusion: non_null
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    # 测试阶段打开 SQL 日志，方便排错；稳定后可关掉
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+
+jwt:
+  secret: xingtu-test-jwt-secret-47-98-101-24
+  expire-days: 7
+
+login:
+  max-attempts: 5
+  lock-minutes: 15
+
+# 测试环境：无正式域名 / 可不配 AppSecret
+wechat:
+  miniapp:
+    app-id: ""
+    app-secret: ""
+    request-domain: ""
+    socket-domain: ""
+    upload-domain: ""
+    download-domain: ""
+    # 小程序、外网访问的 API 地址
+    api-base-url: http://47.98.101.24:8080
+    # 管理后台跨域来源（按 IP 访问）
+    admin-origins:
+      - http://47.98.101.24
+      - http://47.98.101.24:80
+      - http://47.98.101.24:8080
+      - http://localhost:5173
+      - http://127.0.0.1:5173
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+# 测试环境打开接口文档，方便联调
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+
+logging:
+  level:
+    com.xingtu.workshop: info
+    root: info

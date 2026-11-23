@@ -1,0 +1,55 @@
+.mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 9999;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48rpx;
+  box-sizing: border-box;
+}
+.panel {
+  width: 100%;
+  max-width: 640rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 36rpx 32rpx 28rpx;
+  box-sizing: border-box;
+}
+.title {
+  text-align: center;
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 24rpx;
+}
+.content {
+  max-height: 560rpx;
+  margin-bottom: 28rpx;
+}
+.text {
+  display: block;
+  font-size: 26rpx;
+  line-height: 1.7;
+  color: #475569;
+  white-space: pre-wrap;
+}
+.btn {
+  width: 100%;
+  height: 84rpx;
+  line-height: 84rpx;
+  background: #2563eb;
+  color: #fff;
+  border-radius: 14rpx;
+  font-size: 30rpx;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+.btn::after {
+  border: none;
+}

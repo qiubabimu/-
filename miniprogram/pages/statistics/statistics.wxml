@@ -1,0 +1,46 @@
+<view class="page">
+  <view class="tabs card">
+    <view class="tab {{period==='day'?'on':''}}" data-period="day" bindtap="switchPeriod">今日</view>
+    <view class="tab {{period==='week'?'on':''}}" data-period="week" bindtap="switchPeriod">本周</view>
+    <view class="tab {{period==='month'?'on':''}}" data-period="month" bindtap="switchPeriod">本月</view>
+  </view>
+
+  <view class="summary card">
+    <view class="sum-item">
+      <view class="num">{{summary.totalGood}}</view>
+      <view class="muted">总成品</view>
+    </view>
+    <view class="sum-item">
+      <view class="num">{{summary.totalBad}}</view>
+      <view class="muted">总报废</view>
+    </view>
+    <view class="sum-item">
+      <view class="num money">{{summary.totalPriceText}}</view>
+      <view class="muted">总金额</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">按工序分组</view>
+    <view class="row" wx:for="{{byProcess}}" wx:key="processId">
+      <view>
+        <view class="name">{{item.processName}}</view>
+        <view class="muted">成品 {{item.totalGood}} / 报废 {{item.totalBad}}</view>
+      </view>
+      <view class="price">¥{{item.totalPriceText}}</view>
+    </view>
+    <view class="empty" wx:if="{{!byProcess.length}}">暂无数据</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">按日明细</view>
+    <view class="row" wx:for="{{daily}}" wx:key="workDate">
+      <view>
+        <view class="name">{{item.workDate}}</view>
+        <view class="muted">成品 {{item.totalGood}} / 报废 {{item.totalBad}}</view>
+      </view>
+      <view class="price">¥{{item.totalPriceText}}</view>
+    </view>
+    <view class="empty" wx:if="{{!daily.length}}">暂无数据</view>
+  </view>
+</view>

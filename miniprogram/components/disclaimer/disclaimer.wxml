@@ -1,0 +1,9 @@
+<view class="mask" wx:if="{{visible}}" catchtouchmove="noop">
+  <view class="panel">
+    <view class="title">免责声明</view>
+    <scroll-view scroll-y class="content">
+      <text class="text">{{content}}</text>
+    </scroll-view>
+    <button class="btn" bindtap="onAccept">已阅读</button>
+  </view>
+</view>

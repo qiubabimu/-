@@ -1,0 +1,40 @@
+.welcome { margin-bottom: 0; }
+.hello {
+  font-size: 36rpx;
+  font-weight: 700;
+  margin-bottom: 8rpx;
+}
+.summary {
+  display: flex;
+  justify-content: space-between;
+}
+.sum-item {
+  flex: 1;
+  text-align: center;
+}
+.num {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 8rpx;
+}
+.money {
+  font-size: 32rpx;
+  color: #2563eb;
+}
+.action {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #fff;
+}
+.action .muted { color: rgba(255,255,255,0.75); }
+.action-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  margin-bottom: 8rpx;
+}
+.links .link {
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #eef2f7;
+  color: #334155;
+}
+.links .link:last-child { border-bottom: none; }

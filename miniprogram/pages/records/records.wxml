@@ -1,0 +1,15 @@
+<view class="page">
+  <view class="card item" wx:for="{{list}}" wx:key="id">
+    <view class="row">
+      <text class="title">{{item.processNameSnapshot}}</text>
+      <text class="price">¥{{item.totalPriceText}}</text>
+    </view>
+    <view class="muted">{{item.partNameSnapshot}} · {{item.batchNoSnapshot}}</view>
+    <view class="meta">
+      <text>成品 {{item.goodCount}} / 报废 {{item.badCount}}</text>
+      <text>{{item.workDate}}</text>
+    </view>
+  </view>
+  <view class="empty" wx:if="{{!list.length && !loading}}">暂无报工记录</view>
+  <view class="more muted" wx:if="{{list.length}}">{{hasMore ? '上拉加载更多' : '没有更多了'}}</view>
+</view>

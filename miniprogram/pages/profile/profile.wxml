@@ -1,0 +1,14 @@
+<view class="page">
+  <view class="card profile">
+    <view class="avatar">{{nameText}}</view>
+    <view class="info">
+      <view class="name">{{name}}</view>
+      <view class="muted">工号 {{workNo}}</view>
+    </view>
+  </view>
+
+  <view class="card menu">
+    <view class="item" bindtap="goChangePassword">修改密码</view>
+    <view class="item danger" bindtap="onLogout">退出登录</view>
+  </view>
+</view>
