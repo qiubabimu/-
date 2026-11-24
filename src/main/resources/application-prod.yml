@@ -25,7 +25,7 @@ knife4j:
 
 wechat:
   miniapp:
-    app-id: ${WECHAT_MINIAPP_APPID:wx4edc098be6f5b3ae}
+    app-id: ${WECHAT_MINIAPP_APPID:}
     app-secret: ${WECHAT_MINIAPP_SECRET:}
     request-domain: ${WECHAT_REQUEST_DOMAIN:https://api.your-domain.com}
     socket-domain: ${WECHAT_SOCKET_DOMAIN:}
